@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>To-Do List - Invencível</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #000000, #0a1f44);
+      color: white;
+    }
+
+    .container {
+      width: 350px;
+      padding: 25px;
+      border-radius: 15px;
+      background: linear-gradient(180deg, #0d1b2a, #000000);
+      box-shadow: 0 0 20px rgba(0, 102, 255, 0.5);
+      border: 2px solid #ffd60a;
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #ffd60a;
+      letter-spacing: 2px;
+    }
+
+    .input-area {
+      display: flex;
+      gap: 5px;
+    }
+
+    input {
+      flex: 1;
+      padding: 10px;
+      border-radius: 8px;
+      border: none;
+      outline: none;
+    }
+
+    button {
+      padding: 10px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      background: linear-gradient(45deg, #ffd60a, #ffaa00);
+      font-weight: bold;
+    }
+
+    ul {
+      list-style: none;
+      margin-top: 20px;
+    }
+
+    li {
+      padding: 10px;
+      margin-bottom: 8px;
+      border-radius: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: linear-gradient(90deg, #001f54, #003566);
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    li:hover {
+      transform: scale(1.02);
+    }
+
+    .concluida {
+      text-decoration: line-through;
+      opacity: 0.6;
+    }
+
+    .delete {
+      background: red;
+      color: white;
+      border: none;
+      padding: 5px 8px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h2>INVENCÍVEL LIST</h2>
+
+  <div class="input-area">
+    <input type="text" id="tarefa" placeholder="Digite uma tarefa">
+    <button onclick="adicionarTarefa()">+</button>
+  </div>
+
+  <ul id="lista"></ul>
+</div>
+
+<script>
+
+  function adicionarTarefa() {
+    const input = document.getElementById("tarefa");
+    const texto = input.value.trim();
+
+    if (texto === "") return;
+
+    const li = document.createElement("li");
+
+    const span = document.createElement("span");
+    span.textContent = texto;
+
+    span.onclick = function () {
+      span.classList.toggle("concluida");
+      salvarTarefas();
+    };
+
+    const btn = document.createElement("button");
+    btn.textContent = "X";
+    btn.classList.add("delete");
+
+    btn.onclick = function () {
+      li.remove();
+      salvarTarefas();
+    };
+
+    li.appendChild(span);
+    li.appendChild(btn);
+
+    document.getElementById("lista").appendChild(li);
+
+    input.value = "";
+
+    salvarTarefas();
+  }
+
+  function salvarTarefas() {
+    const tarefas = [];
+    document.querySelectorAll("li").forEach(li => {
+      tarefas.push({
+        texto: li.querySelector("span").textContent,
+        concluida: li.querySelector("span").classList.contains("concluida")
+      });
+    });
+    localStorage.setItem("tarefas", JSON.stringify(tarefas));
+  }
+
+  function carregarTarefas() {
+    const tarefas = JSON.parse(localStorage.getItem("tarefas")) || [];
+
+    tarefas.forEach(tarefa => {
+      const li = document.createElement("li");
+
+      const span = document.createElement("span");
+      span.textContent = tarefa.texto;
+
+      if (tarefa.concluida) {
+        span.classList.add("concluida");
+      }
+
+      span.onclick = function () {
+        span.classList.toggle("concluida");
+        salvarTarefas();
+      };
+
+      const btn = document.createElement("button");
+      btn.textContent = "X";
+      btn.classList.add("delete");
+
+      btn.onclick = function () {
+        li.remove();
+        salvarTarefas();
+      };
+
+      li.appendChild(span);
+      li.appendChild(btn);
+
+      document.getElementById("lista").appendChild(li);
+    });
+  }
+
+  carregarTarefas();
+
+</script>
+
+
+<!-- =====================
+PLANEJAMENTO
+===================== -->
+
+<!--
+A proposta do sistema foi criar uma lista de tarefas com uma estética mais moderna e inspirada em cores fortes, utilizando preto, azul e amarelo.
+
+O funcionamento segue uma lógica simples:
+- O usuário digita uma tarefa
+- Clica no botão para adicionar
+- A tarefa aparece na lista
+- Pode ser marcada como concluída ao clicar
+- Pode ser removida
+
+Também foi implementado um sistema de salvamento usando localStorage, permitindo que as tarefas continuem mesmo após atualizar a página.
+
+O objetivo foi unir simplicidade com uma interface mais chamativa e funcional.
+-->
+
+
+<!-- =====================
+REFLEXÃO FINAL
+===================== -->
+
+<!--
+A Inteligência Artificial foi utilizada como apoio para melhorar a estrutura do código e sugerir funcionalidades como o salvamento das tarefas no navegador.
+
+As decisões principais, como o design, escolha de cores e funcionamento do sistema, foram feitas por mim.
+
+A IA contribuiu principalmente na otimização da lógica e na organização do código, mas todo o conteúdo foi entendido antes de ser aplicado.
+
+Com isso, consegui desenvolver um sistema funcional e com identidade visual mais trabalhada, mantendo o controle sobre o processo.
+-->
+
+
+<!-- =====================
+TRECHOS COM APOIO DA IA
+===================== -->
+
+<!--
+- Uso do localStorage para salvar tarefas
+- Estrutura de criação dinâmica dos elementos
+- Organização do código JavaScript
+
+Todos os trechos foram revisados e compreendidos antes da utilização.
+-->
